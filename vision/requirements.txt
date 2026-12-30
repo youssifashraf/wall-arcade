@@ -1,0 +1,6 @@
+# What the camera program needs, in the versions it was tested with (Python 3.12).
+numpy==2.5.5
+scipy==1.18.1
+opencv-python-headless==5.1.0.95
+websockets==17.4
+onnxruntime==1.32.0

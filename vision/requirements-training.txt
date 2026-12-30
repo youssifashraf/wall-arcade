@@ -1,0 +1,4 @@
+# For training the ball network again and for the tests.
+-r requirements-nvidia.txt
+rfdetr[train,onnx]==1.13.2
+pytest==9.2.0

@@ -1,0 +1,4 @@
+# The same with PyTorch, for an NVIDIA graphics card.
+-r requirements.txt
+torch==2.16.0
+rfdetr==1.13.2
