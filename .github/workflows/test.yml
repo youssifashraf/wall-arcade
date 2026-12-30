@@ -1,0 +1,29 @@
+name: test
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  clean-computer:
+    name: Install and play on a clean computer
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - name: Set up as the README says
+        run: ./setup.sh
+      - name: Everything is there
+        run: ls -l vision/models game/assets/sounds/drums.wav tools/godot/godot
+      - name: Vision tests
+        run: |
+          vision/.venv/bin/python -m pip install --quiet pytest
+          cd vision && .venv/bin/python -E -m pytest -q
+      - name: Every game plays a round by itself
+        run: |
+          for game in monsters splat castle xo keeper; do
+            timeout 150 tools/godot/godot --headless --path game res://tests/autoplay.tscn -- "res://games/$game/$game.tscn" /tmp 15 > "$game.log" 2>&1 || { cat "$game.log"; exit 1; }
+            grep points "$game.log"
+            if grep -q "SCRIPT ERROR" "$game.log"; then cat "$game.log"; exit 1; fi
+          done
